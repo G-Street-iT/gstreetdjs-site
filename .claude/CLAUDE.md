@@ -11,6 +11,12 @@ Avilla, Auburn and Chicago. Wording must never make the business sound small or 
   "update" or "put it live", merge.
 
 ## Pricing notes
+- **No prices on the site** (Tony's call, Nov 2026). He wants people to reach out so he can sell them on
+  service, not price-shop. Packages and add-ons stay listed with what's included, but there are no dollar
+  amounts anywhere: not in the copy, the FAQ, the JS config or the structured data. The "Build your night"
+  picker sends the visitor's choices (package, hours, add-ons, location) with the inquiry. Prices are quoted
+  personally (the DJ Booking agent's drafts and the gstreet-dj-quote skill hold them). The only amounts left
+  are the $99 / $49 date holds, which are deposits, not package prices.
 - Travel is included anywhere in northeast Indiana and the Chicago area (Tony decided Nov 2026: he's from
   Chicago and is there often). Events outside those areas may have a travel fee, confirmed in the quote.
   The estimator's "Where" menu has no fees. "Somewhere else" adds a "Travel · quoted separately" line.
