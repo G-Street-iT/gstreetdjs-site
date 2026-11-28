@@ -10,6 +10,11 @@ Avilla, Auburn and Chicago. Wording must never make the business sound small or 
 - Work on a branch, open a PR, and let Tony check the preview before merging. When Tony asks to
   "update" or "put it live", merge.
 
+## Pricing notes
+- Travel is included anywhere in northeast Indiana and the Chicago area (Tony decided Nov 2026: he's from
+  Chicago and is there often). Events outside those areas may have a travel fee, confirmed in the quote.
+  The estimator's "Where" menu has no fees. "Somewhere else" adds a "Travel · quoted separately" line.
+
 ## Photos: the house rules (agreed with Tony, Nov 2026)
 Use `.claude/tools/addphoto.py` for all of this (see its header for usage). It needs `pip install pillow piexif`.
 

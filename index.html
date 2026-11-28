@@ -636,6 +636,7 @@ footer{border-top:1px solid var(--line);padding-block:48px 36px;background:#0808
           <button class="btn" id="useEst" type="button">Send with my inquiry</button>
           <a class="hold-link" id="estHold" href="#reserve">Ready? Hold this date now for <b id="estHoldAmt">$99</b> →</a>
           <p class="fine">Estimate only. Your final quote is confirmed after we talk through your event.</p>
+          <p class="fine">Travel is included anywhere in northeast Indiana and the Chicago area. Events outside those areas may include a travel fee, which we'll confirm with your quote.</p>
         </aside>
       </div>
     </div>
@@ -849,9 +850,10 @@ const CONFIG = {
     { id: "clouds", name: "Dancing on the clouds", note: "Low-lying fog for the first dance", price: 300, notFor: ["karaoke"] },
   ],
   ZONES: [
-    { id: "local", name: "Fort Wayne · Avilla · Auburn", fee: 0 },
-    { id: "region", name: "Elsewhere in NE Indiana", fee: 75 },
-    { id: "chicago", name: "Chicago area", fee: 250 },
+    // Travel is included in northeast Indiana and the Chicago area. Anywhere else is quoted per event.
+    { id: "local", name: "Fort Wayne & northeast Indiana", fee: 0 },
+    { id: "chicago", name: "Chicago area", fee: 0 },
+    { id: "other", name: "Somewhere else", fee: 0, quoted: true },
   ],
   EVENT_TYPES: ["Wedding", "Corporate", "Club / Promoter Night", "Party / School Dance", "Karaoke Night", "Other"],
 
@@ -862,7 +864,7 @@ const CONFIG = {
   FAQ: [
     ["What kind of music do you play?", "Music from all decades and genres. Rock ballads, country, house, R&B, hip-hop, merengue, salsa, bachata and everything in between. You tell us your must-plays and do-not-plays in the planner and we read the room from there."],
     ["Do you do karaoke?", "Yes. Our Karaoke Night package is $349 for 3 hours ($99 per extra hour), or add karaoke to any DJ package. Karaoke can be its own night or part of a party or reception. We bring the lyric screen, microphones and a big song library, and we host so guests feel comfortable stepping up."],
-    ["What areas do you serve?", "Fort Wayne, Avilla, Auburn and the rest of northeast Indiana, plus the Chicago area. Travel outside the local area is shown in the price estimator."],
+    ["What areas do you serve?", "Fort Wayne, Avilla, Auburn and the rest of northeast Indiana, plus the Chicago area, with travel included. Events outside those areas may include a travel fee, which we'll confirm with your quote."],
     ["How do I reserve my date?", "Use the Reserve your date buttons in the booking section. A $99 hold (DJ packages) or $49 hold (Karaoke Night) sets your date aside and is applied to your package. It is non-refundable but can move to a new date within 12 months. We confirm within 24 hours. If your date is already taken, you choose a new date and your hold moves with you. A 25% retainer is due within 14 days of signing your contract."],
     ["How far ahead should we book?", "Popular Saturdays in wedding season go first, so earlier is better. Send an inquiry with your date and we'll tell you right away if it's open."],
     ["How do we plan the music and timeline?", "Once you book you get a login to the G Street Event Planner. You build your timeline, music lists and guest requests there, and we use it to run your event."],
@@ -1128,8 +1130,9 @@ function calc() {
   if (extraH) lines.push([`${extraH} extra hour${extraH > 1 ? "s" : ""} × ${money(hr)}`, extraH * hr]);
   CONFIG.ADDONS.forEach(a => { if (E.addons.has(a.id) && !(a.includedIn || []).includes(E.pkg) && !(a.notFor || []).includes(E.pkg)) lines.push([a.name, a.price]); });
   if (z.fee) lines.push([`Travel · ${z.name}`, z.fee]);
+  if (z.quoted) lines.push(["Travel · quoted separately", 0]);
   const total = lines.reduce((s, l) => s + l[1], 0);
-  $("#estLines").innerHTML = lines.map(([k, v]) => `<div><dt>${k}</dt><dd>${money(v)}</dd></div>`).join("");
+  $("#estLines").innerHTML = lines.map(([k, v]) => `<div><dt>${k}</dt><dd>${k.startsWith("Travel · quoted") ? "TBD" : money(v)}</dd></div>`).join("");
   $("#hrOut").textContent = E.hours;
   E.total = total; E.lines = lines; animateTo(total);
 }
